@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-23",
+  "trends_total": 55,
+  "primary_total": 183,
+  "secondary_total": 62,
+  "momentum_total": 7,
+  "strong": 1,
+  "notable": 4,
+  "watch": 2,
+  "theme_distribution": {
+    "K-콘텐츠/엔터": 4,
+    "로보틱스": 1,
+    "2차전지/배터리": 1,
+    "의료미용/톡신": 1
+  },
+  "top_picks": [
+    {
+      "code": "253450",
+      "name": "스튜디오드래곤",
+      "score": 84.8,
+      "classification": "🔴 강력주목",
+      "theme": "K-콘텐츠/엔터"
+    },
+    {
+      "code": "122870",
+      "name": "와이지엔터테인먼트",
+      "score": 73.3,
+      "classification": "🟡 주목",
+      "theme": "K-콘텐츠/엔터"
+    },
+    {
+      "code": "035900",
+      "name": "JYP Ent.",
+      "score": 69.4,
+      "classification": "🟡 주목",
+      "theme": "K-콘텐츠/엔터"
+    },
+    {
+      "code": "298690",
+      "name": "에어부산",
+      "score": 66.8,
+      "classification": "🟡 주목",
+      "theme": "로보틱스"
+    },
+    {
+      "code": "352820",
+      "name": "하이브",
+      "score": 62.1,
+      "classification": "🟡 주목",
+      "theme": "K-콘텐츠/엔터"
+    }
+  ],
+  "trend_sources": {
+    "web": 25,
+    "google": 20,
+    "naver": 10
+  }
+}
