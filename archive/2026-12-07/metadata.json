@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-07",
+  "trends_total": 55,
+  "primary_total": 211,
+  "secondary_total": 75,
+  "momentum_total": 8,
+  "strong": 3,
+  "notable": 1,
+  "watch": 4,
+  "theme_distribution": {
+    "사이버보안": 4,
+    "의료미용/톡신": 2,
+    "K-콘텐츠/엔터": 1,
+    "로보틱스": 1
+  },
+  "top_picks": [
+    {
+      "code": "150900",
+      "name": "파수",
+      "score": 85.6,
+      "classification": "🔴 강력주목",
+      "theme": "사이버보안"
+    },
+    {
+      "code": "053800",
+      "name": "안랩",
+      "score": 82.0,
+      "classification": "🔴 강력주목",
+      "theme": "사이버보안"
+    },
+    {
+      "code": "044780",
+      "name": "에이치케이",
+      "score": 75.6,
+      "classification": "🔴 강력주목",
+      "theme": "사이버보안"
+    },
+    {
+      "code": "060280",
+      "name": "큐로컴",
+      "score": 74.3,
+      "classification": "🟡 주목",
+      "theme": "사이버보안"
+    },
+    {
+      "code": "253450",
+      "name": "스튜디오드래곤",
+      "score": 59.8,
+      "classification": "⚪ 관찰",
+      "theme": "K-콘텐츠/엔터"
+    }
+  ],
+  "trend_sources": {
+    "web": 25,
+    "google": 20,
+    "naver": 10
+  }
+}
