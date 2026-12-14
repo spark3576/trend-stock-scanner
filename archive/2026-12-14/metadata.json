@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-14",
+  "trends_total": 56,
+  "primary_total": 263,
+  "secondary_total": 117,
+  "momentum_total": 7,
+  "strong": 1,
+  "notable": 4,
+  "watch": 2,
+  "theme_distribution": {
+    "사이버보안": 3,
+    "[직접매칭]": 2,
+    "우주/위성": 2
+  },
+  "top_picks": [
+    {
+      "code": "258790",
+      "name": "소프트캠프",
+      "score": 85.0,
+      "classification": "🔴 강력주목",
+      "theme": "사이버보안"
+    },
+    {
+      "code": "060280",
+      "name": "큐로컴",
+      "score": 69.3,
+      "classification": "🟡 주목",
+      "theme": "사이버보안"
+    },
+    {
+      "code": "044780",
+      "name": "에이치케이",
+      "score": 67.0,
+      "classification": "🟡 주목",
+      "theme": "사이버보안"
+    },
+    {
+      "code": "160550",
+      "name": "NEW",
+      "score": 65.6,
+      "classification": "🟡 주목",
+      "theme": "[직접매칭]"
+    },
+    {
+      "code": "455900",
+      "name": "쎄트렉아이",
+      "score": 60.1,
+      "classification": "🟡 주목",
+      "theme": "우주/위성"
+    }
+  ],
+  "trend_sources": {
+    "web": 25,
+    "google": 20,
+    "naver": 11
+  }
+}
