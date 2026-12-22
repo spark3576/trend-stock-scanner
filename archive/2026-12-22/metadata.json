@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-22",
+  "trends_total": 49,
+  "primary_total": 250,
+  "secondary_total": 118,
+  "momentum_total": 5,
+  "strong": 0,
+  "notable": 0,
+  "watch": 4,
+  "theme_distribution": {
+    "바이오/제약": 2,
+    "우주/위성": 1,
+    "[직접매칭]": 1,
+    "원전/SMR": 1
+  },
+  "top_picks": [
+    {
+      "code": "195940",
+      "name": "HK이노엔",
+      "score": 52.9,
+      "classification": "⚪ 관찰",
+      "theme": "바이오/제약"
+    },
+    {
+      "code": "455900",
+      "name": "쎄트렉아이",
+      "score": 49.8,
+      "classification": "⚪ 관찰",
+      "theme": "우주/위성"
+    },
+    {
+      "code": "001680",
+      "name": "대상",
+      "score": 49.4,
+      "classification": "⚪ 관찰",
+      "theme": "[직접매칭]"
+    },
+    {
+      "code": "141080",
+      "name": "리가켐바이오",
+      "score": 48.2,
+      "classification": "⚪ 관찰",
+      "theme": "바이오/제약"
+    },
+    {
+      "code": "052690",
+      "name": "한전기술",
+      "score": 39.7,
+      "classification": "—",
+      "theme": "원전/SMR"
+    }
+  ],
+  "trend_sources": {
+    "web": 25,
+    "google": 20,
+    "naver": 4
+  }
+}
