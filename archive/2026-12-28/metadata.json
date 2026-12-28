@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-28",
+  "trends_total": 50,
+  "primary_total": 215,
+  "secondary_total": 89,
+  "momentum_total": 2,
+  "strong": 0,
+  "notable": 1,
+  "watch": 1,
+  "theme_distribution": {
+    "[직접매칭]": 1,
+    "2차전지/배터리": 1
+  },
+  "top_picks": [
+    {
+      "code": "160550",
+      "name": "NEW",
+      "score": 62.8,
+      "classification": "🟡 주목",
+      "theme": "[직접매칭]"
+    },
+    {
+      "code": "005380",
+      "name": "현대차",
+      "score": 48.0,
+      "classification": "⚪ 관찰",
+      "theme": "2차전지/배터리"
+    }
+  ],
+  "trend_sources": {
+    "web": 25,
+    "google": 20,
+    "naver": 5
+  }
+}

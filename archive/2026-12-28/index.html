@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📈 Trend Stock Scanner — 2026-12-28</title>
+<style>
+  :root {
+    --primary: #1f4e78;
+    --strong: #d62828;
+    --notable: #f4a261;
+    --watch: #6c757d;
+    --bg: #f7f9fc;
+    --card-bg: #ffffff;
+    --border: #e5eaf0;
+    --text: #1f2937;
+    --text-muted: #6b7280;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px; background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "맑은 고딕", sans-serif;
+    color: var(--text); line-height: 1.55;
+  }
+  header { max-width: 1200px; margin: 0 auto 24px; }
+  h1 { font-size: 28px; margin: 0 0 4px; color: var(--primary); }
+  .meta { color: var(--text-muted); font-size: 14px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .summary-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin-bottom: 28px;
+  }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px;
+  }
+  .card .label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; }
+  .card .value { font-size: 26px; font-weight: 700; margin-top: 4px; color: var(--primary); }
+  .card.strong .value { color: var(--strong); }
+  .card.notable .value { color: var(--notable); }
+  .card.watch .value { color: var(--watch); }
+
+  section { margin-bottom: 32px; }
+  h2 { font-size: 20px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+
+  .momentum-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px;
+  }
+  .momentum-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-left: 5px solid var(--watch);
+    border-radius: 8px; padding: 16px;
+  }
+  .momentum-card.strong { border-left-color: var(--strong); }
+  .momentum-card.notable { border-left-color: var(--notable); }
+  .momentum-card .header-row {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;
+  }
+  .momentum-card .stock-name { font-size: 17px; font-weight: 700; }
+  .momentum-card .stock-code { color: var(--text-muted); font-size: 13px; }
+  .momentum-card .score-badge {
+    background: var(--primary); color: white; padding: 2px 10px; border-radius: 12px;
+    font-size: 13px; font-weight: 600;
+  }
+  .momentum-card.strong .score-badge { background: var(--strong); }
+  .momentum-card.notable .score-badge { background: var(--notable); }
+  .momentum-card .theme-tag {
+    display: inline-block; background: #eaf2f8; color: var(--primary);
+    padding: 2px 8px; border-radius: 4px; font-size: 12px; margin-bottom: 8px;
+  }
+  .momentum-card .signals {
+    display: flex; gap: 12px; font-size: 13px; color: var(--text-muted); margin-bottom: 8px;
+  }
+  .momentum-card .rationale {
+    font-size: 13px; color: var(--text); background: #f8fafc; padding: 10px;
+    border-radius: 6px; border-left: 2px solid var(--border);
+  }
+  .momentum-card .keywords { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card-bg); border-radius: 8px; overflow: hidden; }
+  thead th {
+    background: var(--primary); color: white; padding: 10px 12px; text-align: left;
+    font-size: 13px; font-weight: 600;
+  }
+  tbody td { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  tbody tr:hover { background: #f8fafc; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .download-btn {
+    display: inline-block; background: var(--primary); color: white;
+    padding: 10px 18px; border-radius: 6px; text-decoration: none;
+    font-size: 14px; font-weight: 500;
+  }
+  .download-btn:hover { background: #163d5e; }
+
+  .disclaimer {
+    margin-top: 36px; padding: 14px; background: #fff8e1; border-left: 4px solid #fbc02d;
+    border-radius: 6px; font-size: 13px; color: #5d4037;
+  }
+
+  .empty { text-align: center; padding: 40px; color: var(--text-muted); font-style: italic; }
+
+  /* Home button */
+  .home-bar {
+    max-width: 1200px; margin: 0 auto 16px;
+  }
+  .home-bar a {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 6px; text-decoration: none; color: var(--primary);
+    font-size: 13px; font-weight: 500;
+    transition: background .15s;
+  }
+  .home-bar a:hover { background: var(--primary); color: white; }
+
+  /* Bottom navigation */
+  .nav-footer {
+    max-width: 1200px; margin: 30px auto 0;
+    display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    padding-top: 20px; border-top: 1px solid var(--border);
+  }
+  .nav-footer a {
+    padding: 10px 18px; border-radius: 8px;
+    text-decoration: none; font-size: 13px; font-weight: 500;
+    border: 1px solid var(--border);
+  }
+  .nav-footer .nav-home { background: var(--primary); color: white; border-color: var(--primary); }
+  .nav-footer .nav-home:hover { background: #163d5e; }
+  .nav-footer .nav-other { background: var(--card-bg); color: var(--primary); }
+  .nav-footer .nav-other:hover { background: #eef2f7; }
+
+  @media (max-width: 600px) {
+    body { padding: 16px 12px; }
+    h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="home-bar">
+  <a href="../index.html">← 아카이브 홈</a>
+</div>
+
+<header>
+  <h1>📈 Trend Stock Scanner</h1>
+  <div class="meta">트리거 일자: <strong>2026-12-28</strong> · 생성 시각: 2026-12-28 09:50 KST · <a href="./dashboard.html" class="download-btn" style="padding: 4px 10px; font-size: 12px; margin-left: 8px;">📊 대시보드</a> <a href="./report.xlsx" class="download-btn" style="padding: 4px 10px; font-size: 12px; margin-left: 4px;">📥 Excel</a></div>
+</header>
+
+<div class="container">
+
+  <section>
+    <div class="summary-grid">
+      <div class="card"><div class="label">트렌드 키워드</div><div class="value">50</div></div>
+      <div class="card"><div class="label">1차 통과 (지속상승)</div><div class="value">215</div></div>
+      <div class="card"><div class="label">2차 통과 (2배급증)</div><div class="value">89</div></div>
+      <div class="card strong"><div class="label">🔴 강력주목</div><div class="value">0</div></div>
+      <div class="card notable"><div class="label">🟡 주목</div><div class="value">1</div></div>
+      <div class="card watch"><div class="label">⚪ 관찰</div><div class="value">1</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎯 모멘텀 종합 분석 (트렌드 × 거래량)</h2>
+    
+      <div class="momentum-grid">
+      
+        <div class="momentum-card notable">
+          <div class="header-row">
+            <div>
+              <div class="stock-name">NEW <span class="stock-code">(160550 · KOSDAQ)</span></div>
+            </div>
+            <div class="score-badge">🟡 주목 · 62.8</div>
+          </div>
+          <div class="theme-tag">#[직접매칭]</div>
+          <div class="signals">
+            <span>📊 거래량 60.0</span>
+            <span>🔥 트렌드 88.0</span>
+            <span>🧩 밀집도 25</span>
+          </div>
+          <div class="rationale">[직접매칭] 종목명 'NEW'이 트렌드 키워드와 매칭. 거래량 시그널 60점 (2주avg/4-8주avg = 2.19, 2주/2-4주 = 1.21). 트렌드 시그널 88점 — 매칭: spacex investment news(google, 88점).</div>
+          <div class="keywords">매칭 키워드: spacex investment news</div>
+        </div>
+      
+        <div class="momentum-card ">
+          <div class="header-row">
+            <div>
+              <div class="stock-name">현대차 <span class="stock-code">(005380 · KOSPI)</span></div>
+            </div>
+            <div class="score-badge">⚪ 관찰 · 48.0</div>
+          </div>
+          <div class="theme-tag">#2차전지/배터리</div>
+          <div class="signals">
+            <span>📊 거래량 57.4</span>
+            <span>🔥 트렌드 49.0</span>
+            <span>🧩 밀집도 25</span>
+          </div>
+          <div class="rationale">[테마: 2차전지/배터리] 거래량 시그널 57점 (2주avg/4-8주avg = 1.91, 2주/2-4주 = 1.71). 트렌드 시그널 49점 — 매칭 키워드: 음극재(naver, 49점). 동일 테마 동시통과 1종목(밀집도 25점). 종목 근거: EV 완성차</div>
+          <div class="keywords">매칭 키워드: 음극재</div>
+        </div>
+      
+      </div>
+    
+  </section>
+
+  <section>
+    <h2>📊 2차 스크리닝 통과 종목 (2주avg ÷ 2~4주avg ≥ 2배)</h2>
+    
+      <table>
+        <thead>
+          <tr><th>코드</th><th>종목명</th><th>시장</th><th class="num">종가</th>
+          <th class="num">vol_4-8w</th><th class="num">vol_2-4w</th><th class="num">vol_2w</th>
+          <th class="num">2w/4-8w</th><th class="num">2w/2-4w</th></tr>
+        </thead>
+        <tbody>
+        
+          <tr>
+            <td>950200</td><td>소마젠</td><td>KOSDAQ</td>
+            <td class="num">4,030</td>
+            <td class="num">21,239</td>
+            <td class="num">26,793</td>
+            <td class="num">1,237,211</td>
+            <td class="num">58.25</td>
+            <td class="num"><strong>46.18</strong></td>
+          </tr>
+        
+          <tr>
+            <td>377030</td><td>비트맥스</td><td>KOSDAQ</td>
+            <td class="num">1,495</td>
+            <td class="num">11,977</td>
+            <td class="num">18,670</td>
+            <td class="num">778,301</td>
+            <td class="num">64.98</td>
+            <td class="num"><strong>41.69</strong></td>
+          </tr>
+        
+          <tr>
+            <td>053580</td><td>웹케시</td><td>KOSDAQ</td>
+            <td class="num">8,660</td>
+            <td class="num">10,897</td>
+            <td class="num">73,511</td>
+            <td class="num">2,503,161</td>
+            <td class="num">229.69</td>
+            <td class="num"><strong>34.05</strong></td>
+          </tr>
+        
+          <tr>
+            <td>461030</td><td>아이엠비디엑스</td><td>KOSDAQ</td>
+            <td class="num">3,180</td>
+            <td class="num">15,331</td>
+            <td class="num">16,585</td>
+            <td class="num">558,651</td>
+            <td class="num">36.44</td>
+            <td class="num"><strong>33.68</strong></td>
+          </tr>
+        
+          <tr>
+            <td>037760</td><td>쎄니트</td><td>KOSDAQ</td>
+            <td class="num">2,385</td>
+            <td class="num">9,514</td>
+            <td class="num">11,184</td>
+            <td class="num">262,993</td>
+            <td class="num">27.64</td>
+            <td class="num"><strong>23.51</strong></td>
+          </tr>
+        
+          <tr>
+            <td>0015G0</td><td>그린광학</td><td>KOSDAQ</td>
+            <td class="num">14,690</td>
+            <td class="num">33,325</td>
+            <td class="num">36,062</td>
+            <td class="num">607,755</td>
+            <td class="num">18.24</td>
+            <td class="num"><strong>16.85</strong></td>
+          </tr>
+        
+          <tr>
+            <td>084730</td><td>팅크웨어</td><td>KOSDAQ</td>
+            <td class="num">5,810</td>
+            <td class="num">10,611</td>
+            <td class="num">11,943</td>
+            <td class="num">199,110</td>
+            <td class="num">18.76</td>
+            <td class="num"><strong>16.67</strong></td>
+          </tr>
+        
+          <tr>
+            <td>424960</td><td>스마트레이더시스템</td><td>KOSDAQ</td>
+            <td class="num">3,410</td>
+            <td class="num">46,083</td>
+            <td class="num">89,097</td>
+            <td class="num">1,104,379</td>
+            <td class="num">23.96</td>
+            <td class="num"><strong>12.40</strong></td>
+          </tr>
+        
+          <tr>
+            <td>012210</td><td>삼미금속</td><td>KOSDAQ</td>
+            <td class="num">9,210</td>
+            <td class="num">250,456</td>
+            <td class="num">337,869</td>
+            <td class="num">3,935,213</td>
+            <td class="num">15.71</td>
+            <td class="num"><strong>11.65</strong></td>
+          </tr>
+        
+          <tr>
+            <td>000910</td><td>유니온</td><td>KOSPI</td>
+            <td class="num">2,815</td>
+            <td class="num">26,230</td>
+            <td class="num">98,323</td>
+            <td class="num">1,096,083</td>
+            <td class="num">41.79</td>
+            <td class="num"><strong>11.15</strong></td>
+          </tr>
+        
+          <tr>
+            <td>199480</td><td>뱅크웨어글로벌</td><td>KOSDAQ</td>
+            <td class="num">3,985</td>
+            <td class="num">11,901</td>
+            <td class="num">16,692</td>
+            <td class="num">184,393</td>
+            <td class="num">15.49</td>
+            <td class="num"><strong>11.05</strong></td>
+          </tr>
+        
+          <tr>
+            <td>038870</td><td>에코심플렉스</td><td>KOSDAQ</td>
+            <td class="num">1,917</td>
+            <td class="num">7,609</td>
+            <td class="num">8,306</td>
+            <td class="num">86,363</td>
+            <td class="num">11.35</td>
+            <td class="num"><strong>10.40</strong></td>
+          </tr>
+        
+          <tr>
+            <td>257370</td><td>피엔티엠에스</td><td>KOSDAQ</td>
+            <td class="num">1,467</td>
+            <td class="num">16,156</td>
+            <td class="num">16,905</td>
+            <td class="num">173,028</td>
+            <td class="num">10.71</td>
+            <td class="num"><strong>10.23</strong></td>
+          </tr>
+        
+          <tr>
+            <td>118990</td><td>모트렉스</td><td>KOSDAQ</td>
+            <td class="num">6,070</td>
+            <td class="num">28,918</td>
+            <td class="num">40,938</td>
+            <td class="num">404,749</td>
+            <td class="num">14.00</td>
+            <td class="num"><strong>9.89</strong></td>
+          </tr>
+        
+          <tr>
+            <td>474170</td><td>루미르</td><td>KOSDAQ</td>
+            <td class="num">6,390</td>
+            <td class="num">43,482</td>
+            <td class="num">56,931</td>
+            <td class="num">547,613</td>
+            <td class="num">12.59</td>
+            <td class="num"><strong>9.62</strong></td>
+          </tr>
+        
+          <tr>
+            <td>462980</td><td>아이지넷</td><td>KOSDAQ</td>
+            <td class="num">1,290</td>
+            <td class="num">18,705</td>
+            <td class="num">26,694</td>
+            <td class="num">220,341</td>
+            <td class="num">11.78</td>
+            <td class="num"><strong>8.25</strong></td>
+          </tr>
+        
+          <tr>
+            <td>396270</td><td>넥스트칩</td><td>KOSDAQ</td>
+            <td class="num">1,605</td>
+            <td class="num">123,602</td>
+            <td class="num">159,971</td>
+            <td class="num">1,294,445</td>
+            <td class="num">10.47</td>
+            <td class="num"><strong>8.09</strong></td>
+          </tr>
+        
+          <tr>
+            <td>075970</td><td>동국알앤에스</td><td>KOSDAQ</td>
+            <td class="num">1,574</td>
+            <td class="num">12,726</td>
+            <td class="num">13,243</td>
+            <td class="num">100,428</td>
+            <td class="num">7.89</td>
+            <td class="num"><strong>7.58</strong></td>
+          </tr>
+        
+          <tr>
+            <td>004560</td><td>현대비앤지스틸</td><td>KOSPI</td>
+            <td class="num">12,080</td>
+            <td class="num">20,403</td>
+            <td class="num">32,109</td>
+            <td class="num">240,216</td>
+            <td class="num">11.77</td>
+            <td class="num"><strong>7.48</strong></td>
+          </tr>
+        
+          <tr>
+            <td>038540</td><td>상상인</td><td>KOSDAQ</td>
+            <td class="num">1,879</td>
+            <td class="num">25,365</td>
+            <td class="num">34,105</td>
+            <td class="num">254,407</td>
+            <td class="num">10.03</td>
+            <td class="num"><strong>7.46</strong></td>
+          </tr>
+        
+          <tr>
+            <td>032190</td><td>다우데이타</td><td>KOSDAQ</td>
+            <td class="num">23,350</td>
+            <td class="num">56,196</td>
+            <td class="num">109,597</td>
+            <td class="num">795,342</td>
+            <td class="num">14.15</td>
+            <td class="num"><strong>7.26</strong></td>
+          </tr>
+        
+          <tr>
+            <td>285490</td><td>노바텍</td><td>KOSDAQ</td>
+            <td class="num">13,120</td>
+            <td class="num">24,297</td>
+            <td class="num">29,816</td>
+            <td class="num">193,557</td>
+            <td class="num">7.97</td>
+            <td class="num"><strong>6.49</strong></td>
+          </tr>
+        
+          <tr>
+            <td>199550</td><td>레이저옵텍</td><td>KOSDAQ</td>
+            <td class="num">3,670</td>
+            <td class="num">24,418</td>
+            <td class="num">46,508</td>
+            <td class="num">285,692</td>
+            <td class="num">11.70</td>
+            <td class="num"><strong>6.14</strong></td>
+          </tr>
+        
+          <tr>
+            <td>252500</td><td>세화피앤씨</td><td>KOSDAQ</td>
+            <td class="num">1,764</td>
+            <td class="num">15,737</td>
+            <td class="num">16,574</td>
+            <td class="num">101,264</td>
+            <td class="num">6.43</td>
+            <td class="num"><strong>6.11</strong></td>
+          </tr>
+        
+          <tr>
+            <td>377300</td><td>카카오페이</td><td>KOSPI</td>
+            <td class="num">32,950</td>
+            <td class="num">162,434</td>
+            <td class="num">212,335</td>
+            <td class="num">1,269,129</td>
+            <td class="num">7.81</td>
+            <td class="num"><strong>5.98</strong></td>
+          </tr>
+        
+          <tr>
+            <td>047400</td><td>유니온머티리얼</td><td>KOSPI</td>
+            <td class="num">3,560</td>
+            <td class="num">10,374</td>
+            <td class="num">45,780</td>
+            <td class="num">269,144</td>
+            <td class="num">25.94</td>
+            <td class="num"><strong>5.88</strong></td>
+          </tr>
+        
+          <tr>
+            <td>493330</td><td>지에프아이</td><td>KOSDAQ</td>
+            <td class="num">9,520</td>
+            <td class="num">33,868</td>
+            <td class="num">44,187</td>
+            <td class="num">246,804</td>
+            <td class="num">7.29</td>
+            <td class="num"><strong>5.59</strong></td>
+          </tr>
+        
+          <tr>
+            <td>033230</td><td>인성정보</td><td>KOSDAQ</td>
+            <td class="num">904</td>
+            <td class="num">165,490</td>
+            <td class="num">266,570</td>
+            <td class="num">1,467,334</td>
+            <td class="num">8.87</td>
+            <td class="num"><strong>5.50</strong></td>
+          </tr>
+        
+          <tr>
+            <td>294570</td><td>쿠콘</td><td>KOSDAQ</td>
+            <td class="num">31,800</td>
+            <td class="num">28,060</td>
+            <td class="num">140,752</td>
+            <td class="num">767,220</td>
+            <td class="num">27.34</td>
+            <td class="num"><strong>5.45</strong></td>
+          </tr>
+        
+          <tr>
+            <td>370090</td><td>퓨런티어</td><td>KOSDAQ</td>
+            <td class="num">5,130</td>
+            <td class="num">29,989</td>
+            <td class="num">74,370</td>
+            <td class="num">404,754</td>
+            <td class="num">13.50</td>
+            <td class="num"><strong>5.44</strong></td>
+          </tr>
+        
+          <tr>
+            <td>476040</td><td>오가노이드사이언스</td><td>KOSDAQ</td>
+            <td class="num">10,330</td>
+            <td class="num">14,441</td>
+            <td class="num">37,387</td>
+            <td class="num">198,603</td>
+            <td class="num">13.75</td>
+            <td class="num"><strong>5.31</strong></td>
+          </tr>
+        
+          <tr>
+            <td>032850</td><td>비트컴퓨터</td><td>KOSDAQ</td>
+            <td class="num">4,775</td>
+            <td class="num">26,253</td>
+            <td class="num">37,398</td>
+            <td class="num">196,191</td>
+            <td class="num">7.47</td>
+            <td class="num"><strong>5.25</strong></td>
+          </tr>
+        
+          <tr>
+            <td>088340</td><td>유라클</td><td>KOSDAQ</td>
+            <td class="num">5,800</td>
+            <td class="num">8,991</td>
+            <td class="num">69,863</td>
+            <td class="num">359,390</td>
+            <td class="num">39.97</td>
+            <td class="num"><strong>5.14</strong></td>
+          </tr>
+        
+          <tr>
+            <td>033240</td><td>자화전자</td><td>KOSPI</td>
+            <td class="num">21,900</td>
+            <td class="num">124,003</td>
+            <td class="num">135,988</td>
+            <td class="num">674,158</td>
+            <td class="num">5.44</td>
+            <td class="num"><strong>4.96</strong></td>
+          </tr>
+        
+          <tr>
+            <td>475580</td><td>에이럭스</td><td>KOSDAQ</td>
+            <td class="num">6,450</td>
+            <td class="num">25,110</td>
+            <td class="num">65,842</td>
+            <td class="num">306,151</td>
+            <td class="num">12.19</td>
+            <td class="num"><strong>4.65</strong></td>
+          </tr>
+        
+          <tr>
+            <td>094480</td><td>갤럭시아머니트리</td><td>KOSDAQ</td>
+            <td class="num">5,270</td>
+            <td class="num">117,954</td>
+            <td class="num">446,723</td>
+            <td class="num">1,987,844</td>
+            <td class="num">16.85</td>
+            <td class="num"><strong>4.45</strong></td>
+          </tr>
+        
+          <tr>
+            <td>208350</td><td>지란지교시큐리티</td><td>KOSDAQ</td>
+            <td class="num">3,820</td>
+            <td class="num">11,819</td>
+            <td class="num">142,753</td>
+            <td class="num">628,874</td>
+            <td class="num">53.21</td>
+            <td class="num"><strong>4.41</strong></td>
+          </tr>
+        
+          <tr>
+            <td>239340</td><td>이스트에이드</td><td>KOSDAQ</td>
+            <td class="num">2,720</td>
+            <td class="num">4,378</td>
+            <td class="num">55,948</td>
+            <td class="num">242,044</td>
+            <td class="num">55.28</td>
+            <td class="num"><strong>4.33</strong></td>
+          </tr>
+        
+          <tr>
+            <td>372800</td><td>아이티아이즈</td><td>KOSDAQ</td>
+            <td class="num">2,380</td>
+            <td class="num">9,253</td>
+            <td class="num">12,175</td>
+            <td class="num">52,593</td>
+            <td class="num">5.68</td>
+            <td class="num"><strong>4.32</strong></td>
+          </tr>
+        
+          <tr>
+            <td>046440</td><td>KG파이낸셜</td><td>KOSDAQ</td>
+            <td class="num">4,595</td>
+            <td class="num">57,238</td>
+            <td class="num">63,284</td>
+            <td class="num">263,894</td>
+            <td class="num">4.61</td>
+            <td class="num"><strong>4.17</strong></td>
+          </tr>
+        
+          <tr>
+            <td>383930</td><td>디티앤씨알오</td><td>KOSDAQ</td>
+            <td class="num">1,338</td>
+            <td class="num">42,195</td>
+            <td class="num">135,805</td>
+            <td class="num">544,668</td>
+            <td class="num">12.91</td>
+            <td class="num"><strong>4.01</strong></td>
+          </tr>
+        
+          <tr>
+            <td>298830</td><td>슈어소프트테크</td><td>KOSDAQ</td>
+            <td class="num">5,090</td>
+            <td class="num">140,905</td>
+            <td class="num">308,652</td>
+            <td class="num">1,236,296</td>
+            <td class="num">8.77</td>
+            <td class="num"><strong>4.01</strong></td>
+          </tr>
+        
+          <tr>
+            <td>027360</td><td>아주IB투자</td><td>KOSDAQ</td>
+            <td class="num">5,160</td>
+            <td class="num">2,518,549</td>
+            <td class="num">4,695,096</td>
+            <td class="num">18,399,862</td>
+            <td class="num">7.31</td>
+            <td class="num"><strong>3.92</strong></td>
+          </tr>
+        
+          <tr>
+            <td>289080</td><td>SV인베스트먼트</td><td>KOSDAQ</td>
+            <td class="num">2,815</td>
+            <td class="num">1,240,002</td>
+            <td class="num">1,932,448</td>
+            <td class="num">7,472,934</td>
+            <td class="num">6.03</td>
+            <td class="num"><strong>3.87</strong></td>
+          </tr>
+        
+          <tr>
+            <td>0015S0</td><td>페스카로</td><td>KOSDAQ</td>
+            <td class="num">10,460</td>
+            <td class="num">59,056</td>
+            <td class="num">539,602</td>
+            <td class="num">2,075,818</td>
+            <td class="num">35.15</td>
+            <td class="num"><strong>3.85</strong></td>
+          </tr>
+        
+          <tr>
+            <td>0082N0</td><td>카나프테라퓨틱스</td><td>KOSDAQ</td>
+            <td class="num">12,810</td>
+            <td class="num">52,327</td>
+            <td class="num">60,336</td>
+            <td class="num">229,048</td>
+            <td class="num">4.38</td>
+            <td class="num"><strong>3.80</strong></td>
+          </tr>
+        
+          <tr>
+            <td>038500</td><td>삼표시멘트</td><td>KOSDAQ</td>
+            <td class="num">7,180</td>
+            <td class="num">872,061</td>
+            <td class="num">917,292</td>
+            <td class="num">3,438,767</td>
+            <td class="num">3.94</td>
+            <td class="num"><strong>3.75</strong></td>
+          </tr>
+        
+          <tr>
+            <td>322510</td><td>제이엘케이</td><td>KOSDAQ</td>
+            <td class="num">2,535</td>
+            <td class="num">81,848</td>
+            <td class="num">197,878</td>
+            <td class="num">726,163</td>
+            <td class="num">8.87</td>
+            <td class="num"><strong>3.67</strong></td>
+          </tr>
+        
+          <tr>
+            <td>475040</td><td>스트라드비젼</td><td>KOSDAQ</td>
+            <td class="num">3,090</td>
+            <td class="num">138,911</td>
+            <td class="num">258,311</td>
+            <td class="num">920,248</td>
+            <td class="num">6.62</td>
+            <td class="num"><strong>3.56</strong></td>
+          </tr>
+        
+          <tr>
+            <td>424760</td><td>벨로크</td><td>KOSDAQ</td>
+            <td class="num">2,155</td>
+            <td class="num">26,603</td>
+            <td class="num">116,247</td>
+            <td class="num">408,783</td>
+            <td class="num">15.37</td>
+            <td class="num"><strong>3.52</strong></td>
+          </tr>
+        
+        </tbody>
+      </table>
+    
+  </section>
+
+  <section>
+    <h2>📈 1차 스크리닝 통과 종목 (거래량 지속 상승)</h2>
+    
+      <table>
+        <thead>
+          <tr><th>코드</th><th>종목명</th><th>시장</th><th class="num">종가</th>
+          <th class="num">vol_4-8w</th><th class="num">vol_2-4w</th><th class="num">vol_2w</th>
+          <th class="num">2w/4-8w</th></tr>
+        </thead>
+        <tbody>
+        
+          <tr>
+            <td>053580</td><td>웹케시</td><td>KOSDAQ</td>
+            <td class="num">8,660</td>
+            <td class="num">10,897</td>
+            <td class="num">73,511</td>
+            <td class="num">2,503,161</td>
+            <td class="num">229.69</td>
+          </tr>
+        
+          <tr>
+            <td>089850</td><td>유비벨록스</td><td>KOSDAQ</td>
+            <td class="num">3,830</td>
+            <td class="num">10,186</td>
+            <td class="num">954,544</td>
+            <td class="num">1,024,526</td>
+            <td class="num">100.58</td>
+          </tr>
+        
+          <tr>
+            <td>330730</td><td>스톤브릿지벤처스</td><td>KOSDAQ</td>
+            <td class="num">5,060</td>
+            <td class="num">22,428</td>
+            <td class="num">707,883</td>
+            <td class="num">1,569,471</td>
+            <td class="num">69.98</td>
+          </tr>
+        
+          <tr>
+            <td>377030</td><td>비트맥스</td><td>KOSDAQ</td>
+            <td class="num">1,495</td>
+            <td class="num">11,977</td>
+            <td class="num">18,670</td>
+            <td class="num">778,301</td>
+            <td class="num">64.98</td>
+          </tr>
+        
+          <tr>
+            <td>950200</td><td>소마젠</td><td>KOSDAQ</td>
+            <td class="num">4,030</td>
+            <td class="num">21,239</td>
+            <td class="num">26,793</td>
+            <td class="num">1,237,211</td>
+            <td class="num">58.25</td>
+          </tr>
+        
+          <tr>
+            <td>239340</td><td>이스트에이드</td><td>KOSDAQ</td>
+            <td class="num">2,720</td>
+            <td class="num">4,378</td>
+            <td class="num">55,948</td>
+            <td class="num">242,044</td>
+            <td class="num">55.28</td>
+          </tr>
+        
+          <tr>
+            <td>208350</td><td>지란지교시큐리티</td><td>KOSDAQ</td>
+            <td class="num">3,820</td>
+            <td class="num">11,819</td>
+            <td class="num">142,753</td>
+            <td class="num">628,874</td>
+            <td class="num">53.21</td>
+          </tr>
+        
+          <tr>
+            <td>000910</td><td>유니온</td><td>KOSPI</td>
+            <td class="num">2,815</td>
+            <td class="num">26,230</td>
+            <td class="num">98,323</td>
+            <td class="num">1,096,083</td>
+            <td class="num">41.79</td>
+          </tr>
+        
+          <tr>
+            <td>088340</td><td>유라클</td><td>KOSDAQ</td>
+            <td class="num">5,800</td>
+            <td class="num">8,991</td>
+            <td class="num">69,863</td>
+            <td class="num">359,390</td>
+            <td class="num">39.97</td>
+          </tr>
+        
+          <tr>
+            <td>290270</td><td>휴네시온</td><td>KOSDAQ</td>
+            <td class="num">4,850</td>
+            <td class="num">29,185</td>
+            <td class="num">1,152,014</td>
+            <td class="num">1,156,607</td>
+            <td class="num">39.63</td>
+          </tr>
+        
+          <tr>
+            <td>461030</td><td>아이엠비디엑스</td><td>KOSDAQ</td>
+            <td class="num">3,180</td>
+            <td class="num">15,331</td>
+            <td class="num">16,585</td>
+            <td class="num">558,651</td>
+            <td class="num">36.44</td>
+          </tr>
+        
+          <tr>
+            <td>056360</td><td>코위버</td><td>KOSDAQ</td>
+            <td class="num">8,450</td>
+            <td class="num">36,700</td>
+            <td class="num">1,289,947</td>
+            <td class="num">1,303,007</td>
+            <td class="num">35.50</td>
+          </tr>
+        
+          <tr>
+            <td>0015S0</td><td>페스카로</td><td>KOSDAQ</td>
+            <td class="num">10,460</td>
+            <td class="num">59,056</td>
+            <td class="num">539,602</td>
+            <td class="num">2,075,818</td>
+            <td class="num">35.15</td>
+          </tr>
+        
+          <tr>
+            <td>037760</td><td>쎄니트</td><td>KOSDAQ</td>
+            <td class="num">2,385</td>
+            <td class="num">9,514</td>
+            <td class="num">11,184</td>
+            <td class="num">262,993</td>
+            <td class="num">27.64</td>
+          </tr>
+        
+          <tr>
+            <td>294570</td><td>쿠콘</td><td>KOSDAQ</td>
+            <td class="num">31,800</td>
+            <td class="num">28,060</td>
+            <td class="num">140,752</td>
+            <td class="num">767,220</td>
+            <td class="num">27.34</td>
+          </tr>
+        
+          <tr>
+            <td>047400</td><td>유니온머티리얼</td><td>KOSPI</td>
+            <td class="num">3,560</td>
+            <td class="num">10,374</td>
+            <td class="num">45,780</td>
+            <td class="num">269,144</td>
+            <td class="num">25.94</td>
+          </tr>
+        
+          <tr>
+            <td>424960</td><td>스마트레이더시스템</td><td>KOSDAQ</td>
+            <td class="num">3,410</td>
+            <td class="num">46,083</td>
+            <td class="num">89,097</td>
+            <td class="num">1,104,379</td>
+            <td class="num">23.96</td>
+          </tr>
+        
+          <tr>
+            <td>126640</td><td>화신정공</td><td>KOSDAQ</td>
+            <td class="num">4,300</td>
+            <td class="num">467,005</td>
+            <td class="num">4,278,171</td>
+            <td class="num">10,941,783</td>
+            <td class="num">23.43</td>
+          </tr>
+        
+          <tr>
+            <td>333050</td><td>이노테나</td><td>KOSDAQ</td>
+            <td class="num">5,990</td>
+            <td class="num">7,688</td>
+            <td class="num">43,401</td>
+            <td class="num">144,970</td>
+            <td class="num">18.86</td>
+          </tr>
+        
+          <tr>
+            <td>084730</td><td>팅크웨어</td><td>KOSDAQ</td>
+            <td class="num">5,810</td>
+            <td class="num">10,611</td>
+            <td class="num">11,943</td>
+            <td class="num">199,110</td>
+            <td class="num">18.76</td>
+          </tr>
+        
+          <tr>
+            <td>115440</td><td>우리넷</td><td>KOSDAQ</td>
+            <td class="num">13,940</td>
+            <td class="num">129,717</td>
+            <td class="num">1,585,046</td>
+            <td class="num">2,379,554</td>
+            <td class="num">18.34</td>
+          </tr>
+        
+          <tr>
+            <td>0015G0</td><td>그린광학</td><td>KOSDAQ</td>
+            <td class="num">14,690</td>
+            <td class="num">33,325</td>
+            <td class="num">36,062</td>
+            <td class="num">607,755</td>
+            <td class="num">18.24</td>
+          </tr>
+        
+          <tr>
+            <td>136540</td><td>윈스테크넷</td><td>KOSDAQ</td>
+            <td class="num">27,100</td>
+            <td class="num">140,749</td>
+            <td class="num">1,297,874</td>
+            <td class="num">2,535,019</td>
+            <td class="num">18.01</td>
+          </tr>
+        
+          <tr>
+            <td>094480</td><td>갤럭시아머니트리</td><td>KOSDAQ</td>
+            <td class="num">5,270</td>
+            <td class="num">117,954</td>
+            <td class="num">446,723</td>
+            <td class="num">1,987,844</td>
+            <td class="num">16.85</td>
+          </tr>
+        
+          <tr>
+            <td>012210</td><td>삼미금속</td><td>KOSDAQ</td>
+            <td class="num">9,210</td>
+            <td class="num">250,456</td>
+            <td class="num">337,869</td>
+            <td class="num">3,935,213</td>
+            <td class="num">15.71</td>
+          </tr>
+        
+          <tr>
+            <td>438700</td><td>버넥트</td><td>KOSDAQ</td>
+            <td class="num">1,868</td>
+            <td class="num">141,405</td>
+            <td class="num">1,681,886</td>
+            <td class="num">2,211,571</td>
+            <td class="num">15.64</td>
+          </tr>
+        
+          <tr>
+            <td>199480</td><td>뱅크웨어글로벌</td><td>KOSDAQ</td>
+            <td class="num">3,985</td>
+            <td class="num">11,901</td>
+            <td class="num">16,692</td>
+            <td class="num">184,393</td>
+            <td class="num">15.49</td>
+          </tr>
+        
+          <tr>
+            <td>424760</td><td>벨로크</td><td>KOSDAQ</td>
+            <td class="num">2,155</td>
+            <td class="num">26,603</td>
+            <td class="num">116,247</td>
+            <td class="num">408,783</td>
+            <td class="num">15.37</td>
+          </tr>
+        
+          <tr>
+            <td>059210</td><td>메타바이오메드</td><td>KOSDAQ</td>
+            <td class="num">4,380</td>
+            <td class="num">150,950</td>
+            <td class="num">1,141,276</td>
+            <td class="num">2,300,886</td>
+            <td class="num">15.24</td>
+          </tr>
+        
+          <tr>
+            <td>052400</td><td>코나아이</td><td>KOSDAQ</td>
+            <td class="num">31,000</td>
+            <td class="num">74,058</td>
+            <td class="num">508,126</td>
+            <td class="num">1,127,781</td>
+            <td class="num">15.23</td>
+          </tr>
+        
+          <tr>
+            <td>032190</td><td>다우데이타</td><td>KOSDAQ</td>
+            <td class="num">23,350</td>
+            <td class="num">56,196</td>
+            <td class="num">109,597</td>
+            <td class="num">795,342</td>
+            <td class="num">14.15</td>
+          </tr>
+        
+          <tr>
+            <td>118990</td><td>모트렉스</td><td>KOSDAQ</td>
+            <td class="num">6,070</td>
+            <td class="num">28,918</td>
+            <td class="num">40,938</td>
+            <td class="num">404,749</td>
+            <td class="num">14.00</td>
+          </tr>
+        
+          <tr>
+            <td>476040</td><td>오가노이드사이언스</td><td>KOSDAQ</td>
+            <td class="num">10,330</td>
+            <td class="num">14,441</td>
+            <td class="num">37,387</td>
+            <td class="num">198,603</td>
+            <td class="num">13.75</td>
+          </tr>
+        
+          <tr>
+            <td>370090</td><td>퓨런티어</td><td>KOSDAQ</td>
+            <td class="num">5,130</td>
+            <td class="num">29,989</td>
+            <td class="num">74,370</td>
+            <td class="num">404,754</td>
+            <td class="num">13.50</td>
+          </tr>
+        
+          <tr>
+            <td>143160</td><td>아이디스</td><td>KOSDAQ</td>
+            <td class="num">14,900</td>
+            <td class="num">5,286</td>
+            <td class="num">27,366</td>
+            <td class="num">70,857</td>
+            <td class="num">13.40</td>
+          </tr>
+        
+          <tr>
+            <td>383930</td><td>디티앤씨알오</td><td>KOSDAQ</td>
+            <td class="num">1,338</td>
+            <td class="num">42,195</td>
+            <td class="num">135,805</td>
+            <td class="num">544,668</td>
+            <td class="num">12.91</td>
+          </tr>
+        
+          <tr>
+            <td>474170</td><td>루미르</td><td>KOSDAQ</td>
+            <td class="num">6,390</td>
+            <td class="num">43,482</td>
+            <td class="num">56,931</td>
+            <td class="num">547,613</td>
+            <td class="num">12.59</td>
+          </tr>
+        
+          <tr>
+            <td>081150</td><td>티플랙스</td><td>KOSDAQ</td>
+            <td class="num">2,325</td>
+            <td class="num">39,348</td>
+            <td class="num">198,655</td>
+            <td class="num">489,247</td>
+            <td class="num">12.43</td>
+          </tr>
+        
+          <tr>
+            <td>475580</td><td>에이럭스</td><td>KOSDAQ</td>
+            <td class="num">6,450</td>
+            <td class="num">25,110</td>
+            <td class="num">65,842</td>
+            <td class="num">306,151</td>
+            <td class="num">12.19</td>
+          </tr>
+        
+          <tr>
+            <td>462980</td><td>아이지넷</td><td>KOSDAQ</td>
+            <td class="num">1,290</td>
+            <td class="num">18,705</td>
+            <td class="num">26,694</td>
+            <td class="num">220,341</td>
+            <td class="num">11.78</td>
+          </tr>
+        
+          <tr>
+            <td>004560</td><td>현대비앤지스틸</td><td>KOSPI</td>
+            <td class="num">12,080</td>
+            <td class="num">20,403</td>
+            <td class="num">32,109</td>
+            <td class="num">240,216</td>
+            <td class="num">11.77</td>
+          </tr>
+        
+          <tr>
+            <td>199550</td><td>레이저옵텍</td><td>KOSDAQ</td>
+            <td class="num">3,670</td>
+            <td class="num">24,418</td>
+            <td class="num">46,508</td>
+            <td class="num">285,692</td>
+            <td class="num">11.70</td>
+          </tr>
+        
+          <tr>
+            <td>258790</td><td>소프트캠프</td><td>KOSDAQ</td>
+            <td class="num">7,480</td>
+            <td class="num">12,256</td>
+            <td class="num">120,939</td>
+            <td class="num">143,328</td>
+            <td class="num">11.69</td>
+          </tr>
+        
+          <tr>
+            <td>031820</td><td>아이티센씨티에스</td><td>KOSPI</td>
+            <td class="num">6,330</td>
+            <td class="num">19,451</td>
+            <td class="num">195,157</td>
+            <td class="num">226,453</td>
+            <td class="num">11.64</td>
+          </tr>
+        
+          <tr>
+            <td>038870</td><td>에코심플렉스</td><td>KOSDAQ</td>
+            <td class="num">1,917</td>
+            <td class="num">7,609</td>
+            <td class="num">8,306</td>
+            <td class="num">86,363</td>
+            <td class="num">11.35</td>
+          </tr>
+        
+          <tr>
+            <td>200880</td><td>서연이화</td><td>KOSPI</td>
+            <td class="num">11,030</td>
+            <td class="num">28,909</td>
+            <td class="num">159,538</td>
+            <td class="num">325,919</td>
+            <td class="num">11.27</td>
+          </tr>
+        
+          <tr>
+            <td>046120</td><td>오르비텍</td><td>KOSDAQ</td>
+            <td class="num">4,530</td>
+            <td class="num">172,101</td>
+            <td class="num">820,917</td>
+            <td class="num">1,938,603</td>
+            <td class="num">11.26</td>
+          </tr>
+        
+          <tr>
+            <td>007700</td><td>F&F홀딩스</td><td>KOSPI</td>
+            <td class="num">20,950</td>
+            <td class="num">10,134</td>
+            <td class="num">64,181</td>
+            <td class="num">112,894</td>
+            <td class="num">11.14</td>
+          </tr>
+        
+          <tr>
+            <td>257370</td><td>피엔티엠에스</td><td>KOSDAQ</td>
+            <td class="num">1,467</td>
+            <td class="num">16,156</td>
+            <td class="num">16,905</td>
+            <td class="num">173,028</td>
+            <td class="num">10.71</td>
+          </tr>
+        
+          <tr>
+            <td>396270</td><td>넥스트칩</td><td>KOSDAQ</td>
+            <td class="num">1,605</td>
+            <td class="num">123,602</td>
+            <td class="num">159,971</td>
+            <td class="num">1,294,445</td>
+            <td class="num">10.47</td>
+          </tr>
+        
+        </tbody>
+      </table>
+    
+  </section>
+
+  <section>
+    <h2>🔥 트렌드 키워드 Top 40</h2>
+    
+      <table>
+        <thead><tr><th>#</th><th>키워드</th><th>출처</th><th>지역</th><th class="num">점수</th></tr></thead>
+        <tbody>
+        
+          <tr>
+            <td>1</td>
+            <td><strong>관광객</strong></td>
+            <td>google</td>
+            <td>KR</td>
+            <td class="num">100</td>
+          </tr>
+        
+          <tr>
+            <td>2</td>
+            <td><strong>old farmer's almanac</strong></td>
+            <td>google</td>
+            <td>US</td>
+            <td class="num">100</td>
+          </tr>
+        
+          <tr>
+            <td>3</td>
+            <td><strong>테마주</strong></td>
+            <td>web</td>
+            <td>KR</td>
+            <td class="num">100</td>
+          </tr>
+        
+          <tr>
+            <td>4</td>
+            <td><strong>Stocks</strong></td>
+            <td>web</td>
+            <td>US</td>
+            <td class="num">100</td>
+          </tr>
+        
+          <tr>
+            <td>5</td>
+            <td><strong>블랙핑크</strong></td>
+            <td>naver</td>
+            <td>KR</td>
+            <td class="num">100</td>
+          </tr>
+        
+          <tr>
+            <td>6</td>
+            <td><strong>투자</strong></td>
+            <td>google</td>
+            <td>KR</td>
+            <td class="num">96</td>
+          </tr>
+        
+          <tr>
+            <td>7</td>
+            <td><strong>byd stock</strong></td>
+            <td>google</td>
+            <td>US</td>
+            <td class="num">96</td>
+          </tr>
+        
+          <tr>
+            <td>8</td>
+            <td><strong>관련주</strong></td>
+            <td>web</td>
+            <td>KR</td>
+            <td class="num">94</td>
+          </tr>
+        
+          <tr>
+            <td>9</td>
+            <td><strong>수혜주</strong></td>
+            <td>web</td>
+            <td>KR</td>
+            <td class="num">94</td>
+          </tr>
+        
+          <tr>
+            <td>10</td>
+            <td><strong>삼성증권</strong></td>
+            <td>google</td>
+            <td>KR</td>
+            <td class="num">92</td>
+          </tr>
+        
+          <tr>
+            <td>11</td>
+            <td><strong>ryan fitzpatrick</strong></td>
+            <td>google</td>
+            <td>US</td>
+            <td class="num">92</td>
+          </tr>
+        
+          <tr>
+            <td>12</td>
+            <td><strong>spacex investment news</strong></td>
+            <td>google</td>
+            <td>US</td>
+            <td class="num">88</td>
+          </tr>
+        
+          <tr>
+            <td>13</td>
+            <td><strong>갑질</strong></td>
+            <td>google</td>
+            <td>KR</td>
+            <td class="num">88</td>
+          </tr>
+        
+          <tr>
+            <td>14</td>
+            <td><strong>유학생</strong></td>
+            <td>google</td>
+            <td>KR</td>
+            <td class="num">84</td>
+          </tr>
+        
+          <tr>
+            <td>15</td>
+            <td><strong>raiders nfl standings</strong></td>
+            <td>google</td>
+            <td>US</td>
+            <td class="num">84</td>
+          </tr>
+        
+          <tr>
+            <td>16</td>
+            <td><strong>스트레이키즈</strong></td>
+            <td>naver</td>
+            <td>KR</td>
+            <td class="num">83</td>
+          </tr>
+        
+          <tr>
+            <td>17</td>
+            <td><strong>대구날씨</strong></td>
+            <td>google</td>
+            <td>KR</td>
+            <td class="num">80</td>
+          </tr>
+        
+          <tr>
+            <td>18</td>
+            <td><strong>titans nfl standings</strong></td>
+            <td>google</td>
+            <td>US</td>
+            <td class="num">80</td>
+          </tr>
+        
+          <tr>
+            <td>19</td>
+            <td><strong>ETFs</strong></td>
+            <td>web</td>
+            <td>US</td>
+            <td class="num">78</td>
+          </tr>
+        
+          <tr>
+            <td>20</td>
+            <td><strong>Reddit</strong></td>
+            <td>web</td>
+            <td>US</td>
+            <td class="num">78</td>
+          </tr>
+        
+          <tr>
+            <td>21</td>
+            <td><strong>네이버</strong></td>
+            <td>web</td>
+            <td>KR</td>
+            <td class="num">78</td>
+          </tr>
+        
+          <tr>
+            <td>22</td>
+            <td><strong>블로그</strong></td>
+            <td>web</td>
+            <td>KR</td>
+            <td class="num">78</td>
+          </tr>
+        
+          <tr>
+            <td>23</td>
+            <td><strong>권상우</strong></td>
+            <td>google</td>
+            <td>KR</td>
+            <td class="num">76</td>
+          </tr>
+        
+          <tr>
+            <td>24</td>
+            <td><strong>super bowl 2027</strong></td>
+            <td>google</td>
+            <td>US</td>
+            <td class="num">76</td>
+          </tr>
+        
+          <tr>
+            <td>25</td>
+            <td><strong>jalen brunson</strong></td>
+            <td>google</td>
+            <td>US</td>
+            <td class="num">72</td>
+          </tr>
+        
+          <tr>
+            <td>26</td>
+            <td><strong>주민등록증</strong></td>
+            <td>google</td>
+            <td>KR</td>
+            <td class="num">72</td>
+          </tr>
+        
+          <tr>
+            <td>27</td>
+            <td><strong>총정리</strong></td>
+            <td>web</td>
+            <td>KR</td>
+            <td class="num">70</td>
+          </tr>
+        
+          <tr>
+            <td>28</td>
+            <td><strong>종목토론방</strong></td>
+            <td>web</td>
+            <td>KR</td>
+            <td class="num">70</td>
+          </tr>
+        
+          <tr>
+            <td>29</td>
+            <td><strong>Top</strong></td>
+            <td>web</td>
+            <td>KR</td>
+            <td class="num">70</td>
+          </tr>
+        
+          <tr>
+            <td>30</td>
+            <td><strong>코스피</strong></td>
+            <td>web</td>
+            <td>KR</td>
+            <td class="num">70</td>
+          </tr>
+        
+          <tr>
+            <td>31</td>
+            <td><strong>how many episodes in the first season of harry potter</strong></td>
+            <td>google</td>
+            <td>US</td>
+            <td class="num">68</td>
+          </tr>
+        
+          <tr>
+            <td>32</td>
+            <td><strong>도로시 갓 데스</strong></td>
+            <td>google</td>
+            <td>KR</td>
+            <td class="num">68</td>
+          </tr>
+        
+          <tr>
+            <td>33</td>
+            <td><strong>전현무</strong></td>
+            <td>google</td>
+            <td>KR</td>
+            <td class="num">64</td>
+          </tr>
+        
+          <tr>
+            <td>34</td>
+            <td><strong>who plays football tonight</strong></td>
+            <td>google</td>
+            <td>US</td>
+            <td class="num">64</td>
+          </tr>
+        
+          <tr>
+            <td>35</td>
+            <td><strong>ETF</strong></td>
+            <td>web</td>
+            <td>US</td>
+            <td class="num">62</td>
+          </tr>
+        
+          <tr>
+            <td>36</td>
+            <td><strong>Stock</strong></td>
+            <td>web</td>
+            <td>US</td>
+            <td class="num">62</td>
+          </tr>
+        
+          <tr>
+            <td>37</td>
+            <td><strong>Sector</strong></td>
+            <td>web</td>
+            <td>US</td>
+            <td class="num">62</td>
+          </tr>
+        
+          <tr>
+            <td>38</td>
+            <td><strong>실시간</strong></td>
+            <td>web</td>
+            <td>KR</td>
+            <td class="num">62</td>
+          </tr>
+        
+          <tr>
+            <td>39</td>
+            <td><strong>Trending</strong></td>
+            <td>web</td>
+            <td>US</td>
+            <td class="num">62</td>
+          </tr>
+        
+          <tr>
+            <td>40</td>
+            <td><strong>Best</strong></td>
+            <td>web</td>
+            <td>US</td>
+            <td class="num">62</td>
+          </tr>
+        
+        </tbody>
+      </table>
+    
+  </section>
+
+  <div class="disclaimer">
+    ⚠️ 본 결과물은 정보 제공 목적이며 투자 권유가 아닙니다. 트렌드 데이터는 후행 지표일 수 있으며,
+    거래량 급증은 악재성 매도 신호일 수도 있습니다. 등락률·뉴스 등과 교차검증 후 의사결정하세요.
+    모든 투자 판단과 책임은 본인에게 있습니다.
+  </div>
+
+</div>
+
+<div class="nav-footer">
+  <a href="../index.html" class="nav-home">🏠 아카이브 홈</a>
+  <a href="./dashboard.html" class="nav-other">📊 대시보드</a>
+  <a href="./report.xlsx" class="nav-other">📥 Excel 다운로드</a>
+</div>
+
+</body>
+</html>
